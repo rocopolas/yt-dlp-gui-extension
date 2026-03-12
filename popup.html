@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="site-noise"></div>
+    <div class="grid-bg"></div>
+    
+    <div class="app-wrapper">
+        <header class="marquee-wrapper">
+            <h1 class="marquee-content" aria-hidden="true">
+                <span>YT-DLP</span><span>GUI</span><span>v1.0</span><span>//</span><span>SYSTEM</span><span>READY</span>
+            </h1>
+        </header>
+
+        <div class="status-badge slide-in stagger-1">
+            <div class="led" id="host-led"></div>
+            <span id="host-status">WAITING SERVER</span>
+        </div>
+
+        <section class="control-panel slide-in stagger-2">
+            <div class="input-block">
+                <label for="url-input" class="vert-label">TARGET</label>
+                <input type="text" id="url-input" placeholder="PASTE_URL_HERE" autocomplete="off">
+                <div class="input-focus-border"></div>
+            </div>
+
+            <div class="format-block slide-in stagger-3">
+                <span class="block-title">EXTRACT_FMT_</span>
+                <div class="radio-grid">
+                    <label class="radio-card">
+                        <input type="radio" name="format" value="video" checked>
+                        <span class="card-content">A+V [MKV]</span>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="format" value="audio">
+                        <span class="card-content">AUDIO [MP3]</span>
+                    </label>
+                </div>
+            </div>
+            
+            <button id="download-btn" class="action-btn slide-in stagger-4">
+                <span class="btn-bg"></span>
+                <span class="btn-text">INITIATE sequence</span>
+            </button>
+        </section>
+
+        <section class="readout-panel slide-in stagger-5">
+            <div class="panel-header">RUNTIME_LOG /// </div>
+            <div class="log-stream" id="log-stream">
+                <div class="log-entry system">> SYSTEM_STARTUP // OK</div>
+            </div>
+            <div class="meter-wrapper">
+                <div class="meter-fill" id="progress-meter"></div>
+                <div class="meter-value" id="progress-text">0.0%</div>
+            </div>
+        </section>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

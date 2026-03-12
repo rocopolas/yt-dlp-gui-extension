@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "YT-DLP Industrial Frontend",
+  "version": "1.0",
+  "description": "A brutalist frontend for YT-DLP CLI.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "nativeMessaging"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "*://*.youtube.com/*"
+  ]
+}
