@@ -37,18 +37,25 @@ Once loaded, you will see the extension card on the `chrome://extensions/` page.
 
 We need to tell the browser that our extension is authorized to communicate with our Python script (`host.py`).
 
+**For Mac/Linux:**
 1. Open a terminal.
 2. Navigate to the project folder:
    ```bash
-   cd /home/rocopolas/Documentos/yt-dlp-extension
+   cd /path/to/yt-dlp-extension
    ```
 3. Run the automatic installation script passing the **ID** you copied in Step 2:
    ```bash
    ./install_host.sh <PASTE-EXTENSION-ID-HERE>
    ```
-   *Example:* `./install_host.sh aabbccddeeff...`
 
-This script will create a manifest `.json` file in your browser's hidden configuration folder (`~/.config/google-chrome/NativeMessagingHosts` or equivalent) that permanently links that ID with the absolute path of the `host.py` file.
+**For Windows:**
+1. Open a Command Prompt (cmd) or PowerShell.
+2. Navigate to the project folder where you extracted the extension.
+3. Run the automatic Windows installation script passing the **ID** you copied in Step 2:
+   ```cmd
+   install_host.bat <PASTE-EXTENSION-ID-HERE>
+   ```
+This script will register the host locally in your Windows Registry for Chrome, Edge, and Brave.
 
 ## How to Use It?
 
