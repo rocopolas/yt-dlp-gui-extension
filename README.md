@@ -12,6 +12,8 @@ Due to browser security restrictions, extensions cannot execute commands directl
 2. **yt-dlp**: Must be installed and globally accessible on your system.
    * On Debian/Ubuntu-based systems: `sudo apt install yt-dlp`
    * Or you can download it directly from its [official repository](https://github.com/yt-dlp/yt-dlp/wiki/Installation).
+3. **ffmpeg**: Required by yt-dlp to slice and merge media streams quickly.
+   * On Debian/Ubuntu-based systems: `sudo apt install ffmpeg`
 
 ## Installation Guide
 

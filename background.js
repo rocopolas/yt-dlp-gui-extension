@@ -27,7 +27,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
             port.postMessage({
                 cmd: "download",
                 url: message.url,
-                format: message.format
+                format: message.format,
+                startTime: message.startTime,
+                endTime: message.endTime
             });
         } else {
             chrome.runtime.sendMessage({type: 'error', data: 'Host unattached. Check install.'});

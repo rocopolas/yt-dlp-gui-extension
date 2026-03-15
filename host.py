@@ -28,16 +28,26 @@ def strip_ansi(text):
     ansi_escape = re.compile(r'\x1B(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])')
     return ansi_escape.sub('', text)
 
-def download_video(url, format_type):
+def download_video(url, format_type, start_time=None, end_time=None):
     # Determine formats
     if format_type == 'audio':
         fmt = 'bestaudio/best'
-        args = ['yt-dlp', '--newline', '-f', fmt, '-x', '--audio-format', 'mp3', '-o', '~/Downloads/%(title)s.%(ext)s', url]
+        args = ['yt-dlp', '--newline', '-f', fmt, '-x', '--audio-format', 'mp3', '-o', '~/Downloads/%(title)s.%(ext)s']
     else:
         fmt = 'bestvideo+bestaudio/best'
-        args = ['yt-dlp', '--newline', '-f', fmt, '--merge-output-format', 'mkv', '-o', '~/Downloads/%(title)s.%(ext)s', url]
+        args = ['yt-dlp', '--newline', '-f', fmt, '--merge-output-format', 'mkv', '-o', '~/Downloads/%(title)s.%(ext)s']
 
-    args[-2] = os.path.expanduser(args[-2])
+    if start_time or end_time:
+        st = start_time if start_time else '0'
+        et = end_time if end_time else 'inf'
+        args.extend(['--download-sections', f'*{st}-{et}'])
+        args.extend(['--downloader-args', 'ffmpeg:-c copy'])
+
+    args.append(url)
+
+    # Expand output path
+    o_index = args.index('-o')
+    args[o_index + 1] = os.path.expanduser(args[o_index + 1])
 
     try:
         process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1)
@@ -82,7 +92,9 @@ def main():
             if msg.get('cmd') == 'download':
                 url = msg.get('url')
                 fmt = msg.get('format', 'video')
-                t = threading.Thread(target=download_video, args=(url, fmt))
+                start_time = msg.get('startTime')
+                end_time = msg.get('endTime')
+                t = threading.Thread(target=download_video, args=(url, fmt, start_time, end_time))
                 t.daemon = True
                 t.start()
         except Exception as e:
